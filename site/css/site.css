@@ -1,0 +1,32 @@
+/* AirKey Vision site styling by Brajesh */
+:root{color-scheme:dark;background:#101520;color:#e8f2ff;font:1rem/1.65 system-ui,sans-serif;--accent:#80f5cf;--surface:#182130;--edge:#374659}
+*{box-sizing:border-box}
+body{margin:0}
+a{color:var(--accent);text-underline-offset:.19em}
+a:focus-visible,button:focus-visible{outline:3px solid #ffc568;outline-offset:5px}
+.skip{position:absolute;top:0;left:1rem;transform:translateY(-150%);background:#101520;padding:.5rem}
+.skip:focus{transform:none}
+header,main,footer{max-width:72rem;margin:auto;padding-inline:clamp(1.25rem,5vw,4rem)}
+header{display:flex;justify-content:space-between;align-items:center;gap:1.2rem;flex-wrap:wrap;padding-block:1.5rem;border-bottom:1px solid var(--edge)}
+.brand{display:flex;align-items:center;gap:.7rem;color:#e8f2ff;font-weight:750;text-decoration:none}
+nav,.social{display:flex;flex-wrap:wrap;gap:1rem}
+.social{list-style:none;padding:0}
+section{padding-block:2.75rem;border-bottom:1px solid var(--edge)}
+.hero{display:grid;grid-template-columns:1fr .9fr;gap:2rem;align-items:center;min-height:28rem}
+h1,h2,h3{line-height:1.12;margin:.2em 0 .6em}
+h1{font-size:clamp(3rem,7vw,6rem);letter-spacing:-.07em}
+h2{font-size:clamp(1.8rem,4vw,2.7rem);letter-spacing:-.035em}
+.eyebrow{color:var(--accent);font-weight:650}
+.intro{max-width:35ch;font-size:1.2rem}
+.button{display:inline-block;padding:.65rem 1rem;border-radius:.35rem;background:var(--accent);color:#101520;font-weight:750}
+figure{margin:0}
+img{max-width:100%;height:auto}
+figcaption{color:#b8c8dd;font-size:.9rem}
+.pipeline{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;padding-left:1.5rem}
+.pipeline li{background:var(--surface);padding:1rem;border:1px solid var(--edge);border-radius:.45rem}
+.keyboard{margin-top:2rem}
+pre{background:var(--surface);border:1px solid var(--edge);padding:1rem;overflow:auto}
+button{font:inherit;color:var(--accent);background:var(--surface);border:1px solid var(--edge);border-radius:.35rem;padding:.3rem .7rem;cursor:pointer}
+#copy-status{margin-inline-start:.75rem}
+footer{padding-block:2rem;color:#b8c8dd}
+@media(max-width:680px){.hero,.pipeline{grid-template-columns:1fr}.hero{gap:1rem}}
