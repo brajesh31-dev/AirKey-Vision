@@ -1,0 +1,31 @@
+# Installation and troubleshooting
+
+## Choose a desktop session
+
+Use 64-bit Python 3.11, a usable local webcam and a graphical desktop. MediaPipe 0.10.21 provides legacy `mp.solutions.hands`. Install the OpenCV contrib wheel only. A second OpenCV wheel can overwrite the same `cv2` files, and headless builds cannot display the application window.
+
+### Windows
+
+Use `py -3.11 -m venv .venv` and run `.venv\Scripts\python.exe -m pip install -r requirements.txt`. In Privacy & security settings, enable camera access for desktop apps. Run `.venv\Scripts\python.exe main.py`. Keep the destination editor at the same privilege level as the Python process.
+
+### Linux
+
+Use `python3.11 -m venv .venv` and run `.venv/bin/python -m pip install -r requirements.txt` under a graphical X11 session. The `cv2` wheel may require system OpenGL or X11 runtime libraries. A Wayland session may restrict synthetic input or limit it to XWayland windows. Keep permissions scoped to the desktop user and camera device.
+
+### macOS
+
+Use `python3.11 -m venv .venv` and run `.venv/bin/python -m pip install -r requirements.txt` from a local Terminal. Confirm wheel availability for the interpreter architecture. Grant Camera and Accessibility permission to the host process as requested by macOS. Linux and macOS interactive behavior requires hardware verification.
+
+## Diagnose failures
+
+| Symptom | What to check |
+| --- | --- |
+| Camera cannot open | Close video calls and browser tabs using it. Confirm OS camera permission and try `--camera 1` for a secondary device. |
+| Camera opens and read fails | Reconnect the camera, confirm video in the system camera app, then relaunch AirKey Vision. |
+| MediaPipe lacks `solutions` | Verify installed MediaPipe is 0.10.21 and inspect `mediapipe.__file__` for environment or module shadowing. |
+| GUI backend fails | Check that only the contrib wheel is installed and that the process runs in a display session. |
+| Letters fail to arrive | Focus a blank local editor, check input permissions, and verify the index-tip hover highlight before pinching. |
+| Gestures repeat or never rearm | Verify fingertip separation exceeds 50 pixels with the hand visible. Improve lighting and adjust camera distance. |
+| Layout is hard to read | Use a higher capture resolution or a larger desktop display. The fit preserves key proportions. |
+
+Run `python -m pip check` after installation. Compare errors against [testing](TESTING.md) before reporting them.
