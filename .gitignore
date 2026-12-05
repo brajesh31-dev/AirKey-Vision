@@ -1,0 +1,30 @@
+# Virtual Environment
+.venv/
+.venv310/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+
+# macOS
+.DS_Store
+
+# VS Code
+.vscode/
+
+# Local tests, distribution and sensitive material
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+build/
+dist/
+.env
+.env.*
+*.pem
+*.key
+captures/
+recordings/
+backups/
+*.log
