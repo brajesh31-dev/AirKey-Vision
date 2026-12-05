@@ -11,4 +11,4 @@ The incoming workspace contained eight files. The preserved backup records SHA-2
 | Input | Pynput system input to the focused target | Use taps and remove typed-character logging |
 | Distribution | Python application and original README attribution | Local tests, documentation, separate website and publication workflows |
 
-Current maintainer attribution is recorded in [authors](AUTHORS.md). The project publication hold covers upstream source and derivative files. The independently original static site materials have a scoped MIT license. See the [deployment guide](DEPLOYMENT.md) for the readiness checks that remain outstanding.
+Current maintainer attribution is recorded in [authors](AUTHORS.md). The repository includes the [MIT License](LICENSE), and the standalone website includes a copy. See the [deployment guide](DEPLOYMENT.md) for hosted verification and release checks.
