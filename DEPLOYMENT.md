@@ -1,6 +1,6 @@
 # Deployment, release and CDN
 
-The destination repository exists publicly. Publication of inherited files and derivative artifacts requires documented permission from the relevant rightsholder. The local site and workflows can be reviewed before publication. The Python application runs on supported desktop sessions with camera and keyboard permissions. Pages serves independent static documentation under the `/AirKey-Vision/` project path.
+The source repository is public under the project’s [MIT License](LICENSE). The Python application runs on supported desktop sessions with camera and keyboard permissions. The Pages workflow publishes independent static documentation under the `/AirKey-Vision/` project path.
 
 ## Pages and search
 
