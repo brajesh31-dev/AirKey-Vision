@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AirKey Vision | Python Gesture-Controlled Virtual Keyboard | Brajesh Kumar</title>
+<meta name="description" content="Explore AirKey Vision, a Python virtual keyboard using OpenCV, MediaPipe and hand gesture recognition for touchless typing. Maintained by Brajesh Kumar.">
+<meta name="author" content="Brajesh">
+<meta name="theme-color" content="#101520">
+<meta name="robots" content="index,follow">
+<meta property="og:title" content="AirKey Vision | Python Gesture-Controlled Virtual Keyboard | Brajesh Kumar">
+<meta property="og:description" content="Explore AirKey Vision, a Python virtual keyboard using OpenCV, MediaPipe and hand gesture recognition for touchless typing. Maintained by Brajesh Kumar.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://brajesh31-dev.github.io/AirKey-Vision/">
+<meta property="og:image" content="https://brajesh31-dev.github.io/AirKey-Vision/assets/social.png">
+<meta property="og:image:alt" content="AirKey Vision title and a conceptual hand landmark illustration">
+<meta property="og:site_name" content="AirKey Vision">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="AirKey Vision | Python Gesture-Controlled Virtual Keyboard | Brajesh Kumar">
+<meta name="twitter:description" content="Explore AirKey Vision, a Python virtual keyboard using OpenCV, MediaPipe and hand gesture recognition for touchless typing. Maintained by Brajesh Kumar.">
+<meta name="twitter:image" content="https://brajesh31-dev.github.io/AirKey-Vision/assets/social.png">
+<meta name="twitter:image:alt" content="AirKey Vision title and a conceptual hand landmark illustration">
+<meta name="twitter:creator" content="@lord_Brajesh">
+<link rel="canonical" href="https://brajesh31-dev.github.io/AirKey-Vision/">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="stylesheet" href="css/site.css">
+<script defer src="js/site.js"></script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://brajesh31-dev.github.io/AirKey-Vision/#brajesh",
+      "name": "Brajesh Kumar",
+      "givenName": "Brajesh",
+      "alternateName": [
+        "Brajesh",
+        "brajesh31",
+        "brajesh31-dev"
+      ],
+      "url": "https://brajesh31.com",
+      "sameAs": [
+        "https://github.com/brajesh31-dev",
+        "https://www.linkedin.com/in/brajesh-kumar-9b58651a8",
+        "https://x.com/lord_Brajesh",
+        "https://www.youtube.com/@lifebetweencommit"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://brajesh31-dev.github.io/AirKey-Vision/#site",
+      "name": "AirKey Vision",
+      "url": "https://brajesh31-dev.github.io/AirKey-Vision/"
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://brajesh31-dev.github.io/AirKey-Vision/#page",
+      "url": "https://brajesh31-dev.github.io/AirKey-Vision/",
+      "name": "AirKey Vision | Python Gesture-Controlled Virtual Keyboard | Brajesh Kumar",
+      "description": "Explore AirKey Vision, a Python virtual keyboard using OpenCV, MediaPipe and hand gesture recognition for touchless typing. Maintained by Brajesh Kumar.",
+      "isPartOf": {
+        "@id": "https://brajesh31-dev.github.io/AirKey-Vision/#site"
+      },
+      "mainEntity": {
+        "@id": "https://brajesh31-dev.github.io/AirKey-Vision/#application"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://brajesh31-dev.github.io/AirKey-Vision/#application",
+      "name": "AirKey Vision",
+      "description": "Explore AirKey Vision, a Python virtual keyboard using OpenCV, MediaPipe and hand gesture recognition for touchless typing. Maintained by Brajesh Kumar.",
+      "url": "https://brajesh31-dev.github.io/AirKey-Vision/",
+      "applicationCategory": "UtilitiesApplication",
+      "applicationSubCategory": "Desktop computer vision keyboard",
+      "maintainer": {
+        "@id": "https://brajesh31-dev.github.io/AirKey-Vision/#brajesh"
+      }
+    },
+    {
+      "@type": "SoftwareSourceCode",
+      "@id": "https://brajesh31-dev.github.io/AirKey-Vision/#source",
+      "name": "AirKey-Vision",
+      "codeRepository": "https://github.com/brajesh31-dev/AirKey-Vision",
+      "programmingLanguage": "Python",
+      "targetProduct": {
+        "@id": "https://brajesh31-dev.github.io/AirKey-Vision/#application"
+      },
+      "maintainer": {
+        "@id": "https://brajesh31-dev.github.io/AirKey-Vision/#brajesh"
+      }
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><a class="brand" href="./"><img src="assets/logo.svg" alt="" width="40" height="40">AirKey Vision</a>
+<nav aria-label="Project"><a href="#pipeline">How it works</a><a href="#install">Install</a><a href="#maintainer">Maintainer</a></nav></header>
+<main id="main">
+<section class="hero"><div>
+<p class="eyebrow">Python desktop application</p>
+<h1>Type beyond touch.</h1>
+<p class="intro">AirKey Vision is a gesture-controlled virtual keyboard. Point at a letter and pinch your thumb and index finger to type in the focused desktop application.</p>
+<a class="button" href="#install">Set up AirKey Vision</a>
+</div><figure><img src="assets/landmarks.svg" width="500" height="360" alt="Illustrated hand showing MediaPipe thumb-tip landmark 4 and index-fingertip landmark 8"><figcaption>Conceptual hand-landmark illustration</figcaption></figure></section>
+<section id="pipeline"><h2>From webcam frame to key tap</h2>
+<ol class="pipeline"><li><h3>Track</h3><p>OpenCV mirrors the camera frame. MediaPipe Hands returns one hand and its normalized landmarks.</p></li><li><h3>Point and pinch</h3><p>The index tip selects a QWERTY key. A pinch below 40 pixels triggers once, and opening past 50 pixels rearms it.</p></li><li><h3>Type</h3><p>Pynput sends a letter or space to the focused app. The overlay displays keys and landmarks over its dark canvas.</p></li></ol>
+<figure class="keyboard"><img src="assets/desktop-640.png" width="640" height="480" alt="Actual AirKey Vision keyboard showing all 26 letter keys and spacebar at 640 by 480"><figcaption>Application window frame captured with the integrated webcam. The window shows the idle keyboard.</figcaption></figure></section>
+<section id="install"><h2>Run on your desktop</h2><p>Use Python 3.11, a webcam and a graphical session. Windows camera permissions, macOS Accessibility permissions and Linux display-server policies can affect operation.</p><h3>Windows PowerShell</h3><pre><code id="setup-code">py -3.11 -m venv .venv
+.venv\Scripts\python.exe -m pip install -r requirements.txt
+.venv\Scripts\python.exe main.py</code></pre><button id="copy-setup" type="button" hidden>Copy setup commands</button><span id="copy-status" role="status"></span><p>Point at a key, pinch, then separate your fingertips. Refocus the AirKey Vision window and press Escape to stop.</p><p><a href="https://github.com/brajesh31-dev/AirKey-Vision/blob/main/INSTALLATION.md">macOS, Linux and Windows setup</a> · <a href="https://github.com/brajesh31-dev/AirKey-Vision/releases">Release status</a> · <a href="https://github.com/brajesh31-dev/AirKey-Vision/tree/main/docs">Documentation</a></p></section>
+<section><h2>Camera and input privacy</h2><p>The desktop app processes frames in memory and sends only selected letters and spaces to the OS. Start with a blank editor. Tracking can become unstable with dim lighting, partial occlusion or fast movement.</p></section>
+<section id="maintainer"><h2>Maintainer</h2><p>Maintained by Brajesh Kumar, also known online as Brajesh, brajesh31 and brajesh31-dev.</p><p>His Python and computer vision work includes AirKey-Vision, a human-computer interaction project for touchless typing.</p><ul class="social"><li><a href="https://github.com/brajesh31-dev">GitHub</a></li><li><a href="https://brajesh31.com">Portfolio</a></li><li><a href="https://www.linkedin.com/in/brajesh-kumar-9b58651a8">LinkedIn</a></li><li><a href="https://x.com/lord_Brajesh">X</a></li><li><a href="https://www.youtube.com/@lifebetweencommit">YouTube</a></li></ul></section>
+</main><footer>AirKey Vision © 2026 · Maintained by Brajesh</footer>
+</body>
+</html>
