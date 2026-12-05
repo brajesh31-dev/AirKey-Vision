@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /AirKey-Vision/
+Sitemap: https://brajesh31-dev.github.io/AirKey-Vision/sitemap.xml
