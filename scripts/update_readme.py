@@ -53,7 +53,11 @@ def main():
                 cdn = f"[{state}]({run['html_url']}) at `{run['head_sha'][:12]}`"
             else:
                 cdn = "No run reported for latest tag"
-    deployment = f"[{pages['status']}]({pages['html_url']})" if pages else "No Pages site reported"
+    deployment = (
+        f"[Project site]({pages['html_url']}) · {run_status('deploy-pages.yml')}"
+        if pages
+        else "No Pages site reported"
+    )
     docs_count = len(list(README.parent.glob("*.md"))) + len(list((README.parent / "docs").rglob("*.md")))
     lines = [
         f"- Repository — {repo['stargazers_count']} stars, {repo['forks_count']} forks.",
