@@ -59,7 +59,13 @@ Read the [architecture](ARCHITECTURE.md), [configuration reference](CONFIGURATIO
 See [testing](TESTING.md), [security and privacy](SECURITY.md), and [accessibility](ACCESSIBILITY.md). Automated desktop-path tests substitute the camera, GUI events and keyboard controller. Tests also exercise actual OpenCV drawing and MediaPipe processing with synthetic frames.
 
 <!-- live-status:start -->
-Hosted status has not been refreshed.
+- Repository — 0 stars, 0 forks.
+- Documentation — 28 Markdown files. Local link and metadata checks run in CI.
+- Python tests and documentation validation — [success, success](https://github.com/brajesh31-dev/AirKey-Vision/actions/runs/47565571578) at `e0fc6b7b084d`.
+- Dependency audit — [failure](https://github.com/brajesh31-dev/AirKey-Vision/actions/runs/47565571578) at `e0fc6b7b084d`.
+- Latest published release — No release reported.
+- GitHub Pages — [None](https://brajesh31-dev.github.io/AirKey-Vision/).
+- CDN verification — No tagged release reported.
 <!-- live-status:end -->
 
 ## Attribution and distribution
