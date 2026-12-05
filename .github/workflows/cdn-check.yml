@@ -1,0 +1,43 @@
+name: CDN verification
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Published release tag to validate
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      TAG: ${{ inputs.tag || github.ref_name }}
+    steps:
+      - run: '[[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(-[a-zA-Z0-9.]+)?$ ]]'
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: refs/tags/${{ env.TAG }}
+      - run: |
+          set -euo pipefail
+          while read -r file mime; do
+            response=$(mktemp)
+            url="https://cdn.jsdelivr.net/gh/$GITHUB_REPOSITORY@$TAG/$file"
+            actual=$(curl -fsSL --max-time 30 --retry 5 --retry-all-errors -o "$response" -w '%{content_type}' "$url")
+            actual="${actual%%;*}"
+            [[ "$actual" == "$mime" || ( "$mime" == "text/javascript" && "$actual" == "application/javascript" ) ]]
+            cmp "$file" "$response"
+            rm "$response"
+          done <<'ASSETS'
+          site/assets/logo.svg image/svg+xml
+          site/assets/banner.svg image/svg+xml
+          site/assets/landmarks.svg image/svg+xml
+          site/assets/keyboard.svg image/svg+xml
+          site/assets/social.png image/png
+          site/css/site.css text/css
+          site/js/site.js text/javascript
+          ASSETS
