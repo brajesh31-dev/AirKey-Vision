@@ -59,13 +59,13 @@ Read the [architecture](ARCHITECTURE.md), [configuration reference](CONFIGURATIO
 See [testing](TESTING.md), [security and privacy](SECURITY.md), and [accessibility](ACCESSIBILITY.md). Automated desktop-path tests substitute the camera, GUI events and keyboard controller. Tests also exercise actual OpenCV drawing and MediaPipe processing with synthetic frames.
 
 <!-- live-status:start -->
-Hosted status is pending publication.
+Hosted status has not been refreshed.
 <!-- live-status:end -->
 
 ## Attribution and distribution
 
 Brajesh Kumar states that he is the sole author and owner of AirKey Vision. The matching upstream snapshot contains a conflicting attribution. See [provenance and ownership](AUTHORS.md) and [deployment and release status](DEPLOYMENT.md).
 
-Brajesh's original website HTML, CSS, JavaScript and illustrations under `site/` carry a scoped [MIT license](site/LICENSE). The captured application frame reflects the inherited desktop design and remains subject to the upstream publication hold.
+AirKey Vision is distributed under the [MIT License](LICENSE). The standalone website bundle includes a [copy of the license](site/LICENSE). See [support](SUPPORT.md), [troubleshooting](TROUBLESHOOTING.md), and the [project roadmap](ROADMAP.md).
 
 The project website is a separate static documentation site. Desktop operation requires the Python application and a graphical session.
