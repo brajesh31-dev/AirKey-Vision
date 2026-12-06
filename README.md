@@ -61,8 +61,8 @@ See [testing](TESTING.md), [security and privacy](SECURITY.md), and [accessibili
 <!-- live-status:start -->
 - Repository — 0 stars, 0 forks.
 - Documentation — 28 Markdown files. Local link and metadata checks run in CI.
-- Python tests and documentation validation — [in_progress, in_progress](https://github.com/brajesh31-dev/AirKey-Vision/actions/runs/47565876831) at `64e5d472d46b`.
-- Dependency audit — [in_progress](https://github.com/brajesh31-dev/AirKey-Vision/actions/runs/47565876831) at `64e5d472d46b`.
+- Python tests and documentation validation — [success, success](https://github.com/brajesh31-dev/AirKey-Vision/actions/runs/47565876831) at `64e5d472d46b`.
+- Dependency audit — [failure](https://github.com/brajesh31-dev/AirKey-Vision/actions/runs/47565876831) at `64e5d472d46b`.
 - Latest published release — No release reported.
 - GitHub Pages — [Project site](https://brajesh31-dev.github.io/AirKey-Vision/) · [success](https://github.com/brajesh31-dev/AirKey-Vision/actions/runs/47565691896) at `e0fc6b7b084d`.
 - CDN verification — No tagged release reported.
