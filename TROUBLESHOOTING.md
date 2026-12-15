@@ -6,7 +6,7 @@ Close programs using the camera, check camera permissions for desktop apps, and 
 
 ## MediaPipe or OpenCV cannot import
 
-Activate the project environment. Run `python -m pip check` and `python -m pip show mediapipe opencv-contrib-python`. The pinned MediaPipe build provides `mp.solutions.hands`. Install one OpenCV wheel because its variants share the `cv2` import. See [installation](INSTALLATION.md) for graphical backend requirements.
+Activate the project environment. Run `python -m pip check` and `python -m pip show mediapipe opencv-contrib-python`. The pinned MediaPipe build provides Hand Landmarker through Tasks. Check that the official local model exists at `models/hand_landmarker.task`, or pass `--model PATH`. Install one OpenCV wheel because its variants share the `cv2` import. See [installation](INSTALLATION.md) for graphical backend requirements.
 
 ## The highlight moves but text does not appear
 
