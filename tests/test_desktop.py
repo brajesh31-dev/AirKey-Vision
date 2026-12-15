@@ -5,10 +5,12 @@ from types import SimpleNamespace
 from unittest.mock import Mock
 
 import cv2
+import mediapipe as mp
 import numpy as np
 import pytest
 
 import main
+from core import hand_tracker
 from core.gesture import Gesture
 from core.hand_tracker import HandTracker
 from ui.keyboard_ui import draw_keyboard, get_hovered_key, keyboard_positions
@@ -40,20 +42,37 @@ def test_layout(width, height):
         assert positions[-1] == ("SPACE", 965, 490, 525, 120)
 
 
-def test_tracker():
-    tracker = HandTracker()
+def test_tracker_uses_rgb_frames_and_strictly_increasing_video_time(tmp_path, monkeypatch):
+    model = tmp_path / "fixture.task"
+    model.write_bytes(b"Only a path fixture; mocked provider")
+    provider = Mock()
+    provider.detect_for_video.return_value = SimpleNamespace(hand_landmarks=[])
+    factory = Mock(return_value=provider)
+    monkeypatch.setattr(mp.tasks.vision.HandLandmarker, "create_from_options", factory)
+    monkeypatch.setattr(hand_tracker, "monotonic_ns", lambda: 10_000_000)
+    tracker = HandTracker(model)
     try:
-        image = np.zeros((240, 320, 3), dtype=np.uint8)
-        assert tracker.process(image).multi_hand_landmarks is None
-        image[0, 0] = [3, 5, 7]
-        original_process = tracker.hands.process
-        tracker.hands.process = Mock()
-        tracker.process(image)
-        rgb = tracker.hands.process.call_args.args[0]
-        assert rgb[0, 0].tolist() == [7, 5, 3]
-        tracker.hands.process = original_process
+        frame = np.zeros((240, 320, 3), dtype=np.uint8)
+        frame[0, 0] = [3, 5, 7]
+        assert tracker.process(frame).hand_landmarks == []
+        tracker.process(frame)
+        options = factory.call_args.args[0]
+        assert options.running_mode == mp.tasks.vision.RunningMode.VIDEO
+        assert options.num_hands == 1
+        first, second = provider.detect_for_video.call_args_list
+        assert first.args[0].numpy_view()[0, 0].tolist() == [7, 5, 3]
+        assert (first.args[1], second.args[1]) == (10, 11)
+        landmarks = [SimpleNamespace(x=0.5, y=0.5) for _ in range(21)]
+        tracker.draw(frame, landmarks)
+        assert frame[120, 160].any()
     finally:
         tracker.close()
+    provider.close.assert_called_once()
+
+
+def test_missing_local_model_has_actionable_error(tmp_path):
+    with pytest.raises(FileNotFoundError, match="--model PATH"):
+        HandTracker(tmp_path / "missing.task")
 
 
 @pytest.fixture
@@ -115,10 +134,10 @@ def test_typing_and_tracking_loss(desktop):
         points = [None] * 9
         points[4] = SimpleNamespace(x=(ix - distance) / 640, y=iy / 480)
         points[8] = SimpleNamespace(x=ix / 640, y=iy / 480)
-        return SimpleNamespace(multi_hand_landmarks=[SimpleNamespace(landmark=points)])
+        return SimpleNamespace(hand_landmarks=[points])
 
     desktop.tracker.process.side_effect = [
-        hand_at("Q", 5), SimpleNamespace(multi_hand_landmarks=None),
+        hand_at("Q", 5), SimpleNamespace(hand_landmarks=[]),
         hand_at("SPACE", 5), hand_at("SPACE", 55), hand_at("SPACE", 5),
     ]
     desktop.wait.side_effect = [0] * 4 + [27]
@@ -135,7 +154,7 @@ def test_pinch_started_off_key_cannot_type_until_rearmed(desktop):
         points = [None] * 9
         points[4] = SimpleNamespace(x=(ix - distance) / 640, y=iy / 480)
         points[8] = SimpleNamespace(x=ix / 640, y=iy / 480)
-        return SimpleNamespace(multi_hand_landmarks=[SimpleNamespace(landmark=points)])
+        return SimpleNamespace(hand_landmarks=[points])
 
     desktop.tracker.process.side_effect = [
         result_at(30, 50, 4),
