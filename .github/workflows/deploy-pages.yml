@@ -26,14 +26,18 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - run: python3 scripts/validate_site.py
+      - name: Stage the original site and its source revision
+        run: |
+          cp -a site "$RUNNER_TEMP/site"
+          printf '%s\n' "$GITHUB_SHA" > "$RUNNER_TEMP/site/revision.txt"
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
-          path: site
+          path: ${{ runner.temp }}/site
       - uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1
         id: deployment
       - run: |
           for attempt in {1..6}; do
-            python3 scripts/validate_site.py --live && exit 0
+            python3 scripts/validate_site.py --live --expected-sha "$GITHUB_SHA" && exit 0
             sleep 15
           done
           exit 1
