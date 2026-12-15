@@ -33,6 +33,29 @@ jobs:
       - run: python -m compileall -q main.py core ui utils scripts tests
       - run: python -m ruff check main.py core ui utils scripts tests
       - run: python -m pytest --cov=main --cov=core --cov=ui --cov=utils
+      - name: Check the verified local model using synthetic frames
+        if: runner.os == 'Linux'
+        env:
+          MODEL_URL: https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task
+          MODEL_SHA: fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1
+        run: |
+          set -euo pipefail
+          model="$RUNNER_TEMP/hand_landmarker.task"
+          curl --proto '=https' --fail --silent --show-error --location --retry 2 "$MODEL_URL" -o "$model"
+          printf '%s  %s\n' "$MODEL_SHA" "$model" | sha256sum -c -
+          MODEL_FILE="$model" python - <<'PY'
+          import os
+          import numpy as np
+          from core.hand_tracker import HandTracker
+
+          tracker = HandTracker(os.environ["MODEL_FILE"])
+          try:
+              frame = np.zeros((240, 320, 3), dtype=np.uint8)
+              assert not tracker.process(frame).hand_landmarks
+              assert not tracker.process(frame).hand_landmarks
+          finally:
+              tracker.close()
+          PY
       - run: python scripts/validate_site.py
       - run: python scripts/audit_docs.py
   dependencies:
