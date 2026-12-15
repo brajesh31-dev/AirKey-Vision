@@ -28,9 +28,9 @@ flowchart TD
 
 ## Computer vision
 
-`cv2.flip(frame, 1)` mirrors the webcam frame horizontally. `HandTracker.process(frame)` turns the resulting BGR array into RGB via `cv2.COLOR_BGR2RGB` and passes it to the MediaPipe Solutions Hands graph. The constructor configures one hand, detection confidence 0.7 and tracking confidence 0.7. Detection is used to locate a hand, and tracking maintains landmark estimates in subsequent frames. The values are model thresholds, so a confidence value alone is insufficient to establish real-world gesture accuracy.
+`cv2.flip(frame, 1)` mirrors the webcam frame horizontally. `HandTracker.process(frame)` turns the resulting BGR array into RGB via `cv2.COLOR_BGR2RGB` and passes it to the MediaPipe Tasks Hand Landmarker in VIDEO mode using a local model file. The constructor configures one hand, detection confidence 0.7 and tracking confidence 0.7. Detection is used to locate a hand, and tracking maintains landmark estimates in subsequent frames. The values are model thresholds, so a confidence value alone is insufficient to establish real-world gesture accuracy.
 
-The graph supplies 21 normalized landmarks per detected hand. `main.py` selects IDs **4** (thumb tip) and **8** (index fingertip) and converts each coordinate using `int(x * width)` and `int(y * height)`. The origin is the upper-left of the mirrored frame, x increases rightward and y increases downward. Points outside the keyboard's key interiors cannot select a key. Landmark z is unused. `HandTracker.draw(frame, hand_landmarks)` draws the skeleton using MediaPipe's `HAND_CONNECTIONS` once camera pixels have been cleared. `HandTracker.close()` closes the graph.
+`HandTracker` passes an SRGB MediaPipe image to `detect_for_video`. The timestamp is the larger of monotonic milliseconds and the previous timestamp plus one, so rapid frames never reuse a timestamp. The Tasks result supplies 21 normalized landmarks per detected hand. `main.py` selects IDs **4** (thumb tip) and **8** (index fingertip) and converts each coordinate using `int(x * width)` and `int(y * height)`. The origin is the upper-left of the mirrored frame, x increases rightward and y increases downward. Points outside the keyboard's key interiors cannot select a key. Landmark z is unused. `HandTracker.draw(frame, hand_landmarks)` draws the skeleton using MediaPipe's `HandLandmarksConnections.HAND_CONNECTIONS` once camera pixels have been cleared. `HandTracker.close()` closes the Tasks landmarker.
 
 If the tracker loses the hand, no new geometry or gesture is evaluated. Poor lighting, occlusion, motion blur and changing camera distance can alter the inferred tip positions or cause tracking loss.
 
@@ -58,3 +58,15 @@ A held pinch locks before hit dispatch, even off-key. This lets the state rearm 
 `draw_keyboard(frame, hover_key=None)` paints the geometry into the darker background, gives the hovered rectangle a yellow fill and white border, and positions the OpenCV Hershey text around the rectangle center. `get_hovered_key(x, y, keys)` uses strict comparisons, so edges and gaps select nothing. The index tip identifies the target, while the thumb contributes to pinch distance. `Controller.tap()` sends the compatible press and release pair to the OS for each accepted key.
 
 See [configuration](CONFIGURATION.md) for colors and geometry and [testing](TESTING.md) for reproducible checks.
+
+## Failure and verification boundaries
+
+| Boundary | Invariant | Evidence |
+| --- | --- | --- |
+| Camera opening and reading | No tracker or keyboard events are processed until capture is open; failed frames exit without geometry calculations. | Mocked open/read failure and release tests. |
+| Inference | The model is resolved from a local file; VIDEO timestamps must increase even for successive frames within one millisecond. | Unit checks and an official-model fixture on blank frames. |
+| Geometry and display | Hit-testing and drawing share computed key rectangles; only the inner area is selectable. | Boundary probes and rendering at multiple frame sizes. |
+| Input dispatch | A held pinch or no-hand frame never generates a second tap; the application does not choose the destination process. | Mocked key output; manual verification required for desktop permissions. |
+| Static site | The public documentation site does not capture video, run MediaPipe or deliver keyboard events. | Site validation and Pages packaging checks. |
+
+A blank inference fixture detects model and native-runtime regressions, but it cannot measure how often a real gesture is recognized. Compare [testing](TESTING.md) and [privacy](PRIVACY.md) before collecting any desktop evidence.
