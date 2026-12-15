@@ -2,6 +2,7 @@
 
 import argparse
 import json
+import re
 from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import urlsplit
@@ -174,7 +175,12 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--live", action="store_true")
     parser.add_argument("--repository", action="store_true")
+    parser.add_argument("--expected-sha")
     args = parser.parse_args()
+    if args.expected_sha:
+        require(args.live and re.fullmatch(r"[a-f0-9]{40}", args.expected_sha), "expected live SHA")
+        with urlopen(HOME + "revision.txt", timeout=30) as response:
+            require(response.read().decode().strip() == args.expected_sha, "live revision differs")
     validate(args.live)
     if args.repository:
         validate_repository()
