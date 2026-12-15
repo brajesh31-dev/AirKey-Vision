@@ -21,4 +21,6 @@ A baseline SPACE key begins at x=965 and is 525 px wide. The complete baseline e
 
 `--camera N` selects a nonnegative OpenCV camera index and defaults to 0. The camera backend chooses capture format and resolution. The app fits that size and leaves the camera configuration unchanged.
 
+`--model PATH` overrides the local model at `models/hand_landmarker.task`. The app does not download or bundle this file; see [installation](INSTALLATION.md).
+
 To calibrate, use a fixed workstation position, verify hover first and then measure whether a natural pinch crosses both thresholds. Adjust `CLICK_DISTANCE` only if the camera setup repeatedly misses the desired transition. A smaller value means the fingertips must approach more closely. The ten-pixel hysteresis band remains fixed.
