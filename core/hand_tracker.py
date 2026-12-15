@@ -8,7 +8,6 @@ import cv2
 import mediapipe as mp
 from mediapipe.tasks.python.vision.hand_landmarker import HandLandmarksConnections
 
-
 DEFAULT_MODEL = Path(__file__).resolve().parents[1] / "models" / "hand_landmarker.task"
 
 
