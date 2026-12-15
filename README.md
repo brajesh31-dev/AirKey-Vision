@@ -30,7 +30,7 @@ On Linux and macOS, use `python3.11 -m venv .venv` and `.venv/bin/python` for bo
 
 ## Use the keyboard
 
-1. Close other programs holding the camera. Run `python main.py --camera 1` if the intended camera uses index 1.
+1. Complete [local model and desktop setup](INSTALLATION.md), then close other programs holding the camera. Run `python main.py --camera 1` if the intended camera uses index 1.
 2. Place the OpenCV window beside a blank local editor, then focus the editor. The injected key goes to the focused application.
 3. Point the index fingertip at a key. Its yellow highlight indicates the current hit target.
 4. Pinch your thumb and index fingertip together once, then separate them before selecting again. Letters are lowercase and SPACE inserts a normal space.
