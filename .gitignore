@@ -28,3 +28,7 @@ captures/
 recordings/
 backups/
 *.log
+
+# Separately obtained local MediaPipe models are never release assets.
+models/
+*.task
