@@ -1,62 +1,90 @@
 # AirKey Vision
 
-![AirKey Vision banner](site/assets/banner.svg)
+![AirKey Vision: gesture-controlled desktop keyboard](site/assets/banner.svg)
 
-**Gesture-Controlled Virtual Keyboard** · Type beyond touch.
+**Point at a key. Pinch once to type it. Separate your fingers to rearm.**
 
-AirKey Vision is a native Python virtual keyboard that uses OpenCV, MediaPipe Hand Tracking and Pynput for touchless typing. It demonstrates a small human-computer interaction pipeline by mapping the index fingertip to a QWERTY layout and using a thumb–index pinch to enter one character in the focused desktop application.
+AirKey Vision is a native Python desktop application. It turns a webcam and a small, on-screen QWERTY layout into a touchless way to type lowercase letters and spaces. OpenCV captures and renders frames, MediaPipe Tasks estimates the hand landmarks on-device, and Pynput delivers the intended key to the focused desktop application.
 
-Maintained by Brajesh Kumar, also known online as Brajesh, brajesh31 and brajesh31-dev. [GitHub](https://github.com/brajesh31-dev) · [Portfolio](https://brajesh31.com) · [LinkedIn](https://www.linkedin.com/in/brajesh-kumar-9b58651a8) · [X](https://x.com/lord_Brajesh) · [YouTube](https://www.youtube.com/@lifebetweencommit)
+[🌐 Project site](https://brajesh31-dev.github.io/AirKey-Vision/) · [📚 Documentation](docs/README.md) · [🛠 GitHub Actions](https://github.com/brajesh31-dev/AirKey-Vision/actions) · [⚖️ License](LICENSE)
 
 ## Contents
 
+- [See the desktop keyboard](#see-the-desktop-keyboard)
 - [Quick start](#quick-start)
 - [Use the keyboard](#use-the-keyboard)
-- [Implementation](#implementation)
+- [How it works](#how-it-works)
+- [Privacy and accessibility](#privacy-and-accessibility)
 - [Verification](#verification)
+- [Project guides](#project-guides)
 - [Attribution and distribution](#attribution-and-distribution)
+
+## See the desktop keyboard
+
+![Idle AirKey Vision desktop window at 640 × 480, showing three QWERTY rows and a SPACE key](site/assets/desktop-640.png)
+
+This is the existing native application capture, not a mock-up. It shows the idle layout without visible landmarks. Keyboard injection was mocked for the capture. The **project site is a documentation preview**, not an in-browser keyboard; it does not request webcam access.
 
 ## Quick start
 
-Use Python 3.11 and a desktop session with a webcam. Install into an isolated environment. The OpenCV contrib wheel provides the `cv2` module and satisfies MediaPipe's requirements.
+Use 64-bit **Python 3.11**, a graphical desktop session and a webcam. Install the pinned dependencies in a new virtual environment. The OpenCV contrib package already provides `cv2`; don't install another OpenCV distribution into the same environment.
 
-```powershell
-py -3.11 -m venv .venv
-.venv\Scripts\python.exe -m pip install -r requirements.txt
-.venv\Scripts\python.exe main.py
-```
+| Platform | Create the environment | Install and check |
+| --- | --- | --- |
+| Windows | `py -3.11 -m venv .venv` | `.venv\Scripts\python.exe -m pip install -r requirements.txt` |
+| Linux or macOS | `python3.11 -m venv .venv` | `.venv/bin/python -m pip install -r requirements.txt` |
 
-On Linux and macOS, use `python3.11 -m venv .venv` and `.venv/bin/python` for both commands. Read [installation and troubleshooting](INSTALLATION.md) for backend and permission details.
+1. Obtain Google's official **Hand Landmarker** model separately using the link in [installation](INSTALLATION.md#obtain-the-local-model). Save it as `models/hand_landmarker.task` in the checkout, or pass `--model PATH`. The model is not bundled or downloaded at runtime.
+2. Follow the [platform setup](INSTALLATION.md) for display libraries, camera access and desktop input permissions. Keep the application and the target editor in the same interactive session; don't run AirKey Vision as administrator or root to work around an input permission problem.
+3. With your virtual environment active, run `python -m pip check` and then `python main.py`. Alternatively use the same virtual-environment executable shown above instead of `python`. A second camera can be selected with `python main.py --camera 1`.
 
 ## Use the keyboard
 
-1. Complete [local model and desktop setup](INSTALLATION.md), then close other programs holding the camera. Run `python main.py --camera 1` if the intended camera uses index 1.
-2. Place the OpenCV window beside a blank local editor, then focus the editor. The injected key goes to the focused application.
-3. Point the index fingertip at a key. Its yellow highlight indicates the current hit target.
-4. Pinch your thumb and index fingertip together once, then separate them before selecting again. Letters are lowercase and SPACE inserts a normal space.
-5. Focus the AirKey Vision window and press Escape to exit. Ctrl+C from the launching terminal also exits.
+1. Put the AirKey Vision window alongside a **blank local editor**, then focus the editor. Desktop input goes to whichever app has focus at the moment of the pinch.
+2. Point with your index finger. The yellow key highlight confirms a valid hit before you pinch. Gaps and key borders do not select a key.
+3. Bring thumb and index fingertip together once, then visibly separate them before aiming at another key. A held pinch does not repeat.
+4. Use SPACE to enter a normal space. Refocus the AirKey window and press Escape to quit, or press Ctrl+C in its launching terminal.
 
-The dark display contains the rendered layout and hand landmarks. Raw camera pixels are replaced before display. Camera distance affects pixel-based pinch calibration, and tracking loss retains the click lock until a visible separation clears it.
+**If a pinch seems stuck:** show your open hand clearly, then select again. A no-hand frame does not clear a locked pinch. Pixel distances also change with resolution and camera placement; [calibration and troubleshooting](TROUBLESHOOTING.md) describe how to isolate an aiming problem from a desktop permission problem.
 
-![Real 640 by 480 AirKey Vision window frame with all keys visible](site/assets/desktop-640.png)
+## How it works
 
-The captured application frame was generated with the integrated webcam and live MediaPipe processing. It shows the idle keyboard with no visible landmarks. Keyboard injection was mocked for the capture.
+```mermaid
+flowchart LR
+    A[Webcam frame] --> B[Mirror and convert to RGB]
+    B --> C[Local Hand Landmarker]
+    C --> D[Resolve hover and pinch]
+    D --> E{Armed pinch on key?}
+    E -->|Yes| F[Send one letter or space]
+    D --> G[Render keyboard and landmarks]
+```
 
-## Implementation
-
-| Path | Responsibility |
+| Layer | What it owns |
 | --- | --- |
-| `main.py` | Camera session, frame loop, gesture-to-key routing and cleanup |
-| `core/hand_tracker.py` | BGR-to-RGB conversion, MediaPipe Solutions Hands, landmark drawing |
-| `core/gesture.py` | Euclidean distance, pinch lock and release hysteresis |
-| `ui/keyboard_ui.py` | Responsive key layout, drawing and strict interior hit-testing |
-| `utils/config.py` | Gesture threshold, base geometry and BGR palette |
+| `main.py` | Camera and window lifecycle, frame routing and focused-app output |
+| `core/hand_tracker.py` | Official Tasks video-mode inference, frame timestamps and skeleton overlay |
+| `core/gesture.py` | Strict pinch and release thresholds; no repeated output while held |
+| `ui/keyboard_ui.py` | Responsive geometry, visual feedback and shared hit-testing bounds |
+| `utils/config.py` | Gesture thresholds, layout constants and colors |
 
-Read the [architecture](ARCHITECTURE.md), [configuration reference](CONFIGURATION.md), and [documentation index](docs/README.md).
+The [architecture guide](ARCHITECTURE.md) explains coordinate mapping and the state machine. The [configuration reference](CONFIGURATION.md) documents which constants control scale and calibration.
+
+## Privacy and accessibility
+
+The desktop frame loop uses local camera data; the rendered window replaces raw pixels with the keyboard background before drawing landmarks. The app does not upload or record frames. Desktop input leaves AirKey Vision at delivery, so the target application controls what is stored or shared. Keep the first trial in an offline scratch editor and read the [privacy guide](PRIVACY.md) before sharing captures.
+
+The yellow highlight and visible gap between keys provide aiming feedback, but the prototype still requires pointing and pinching in view of a camera. It is not a replacement for an OS accessibility keyboard, and this repository does not claim universal motor or hardware compatibility. See [accessibility](ACCESSIBILITY.md) for alternatives and reporting guidance.
 
 ## Verification
 
-See [testing](TESTING.md), [security and privacy](SECURITY.md), and [accessibility](ACCESSIBILITY.md). Automated desktop-path tests substitute the camera, GUI events and keyboard controller. Tests also exercise actual OpenCV drawing and MediaPipe processing with synthetic frames.
+| Evidence | What it does and does not verify |
+| --- | --- |
+| Windows and Ubuntu CI | Installs dependencies and checks application logic, docs and static assets. Camera, window input and system typing are mocked where needed. |
+| Ubuntu model fixture | Verifies a pinned official model checksum, starts the native runtime and checks blank-frame behavior without a camera. It does not establish real-world accuracy. |
+| Pages build | Packages only the static site and excludes the model and Python source from the web artifact. |
+| Dependency audit and CodeQL | Surfaces known advisory and source-analysis results. It does not replace hardware verification or prove publication rights. |
+
+[Testing commands](TESTING.md) · [CI runs](https://github.com/brajesh31-dev/AirKey-Vision/actions/workflows/ci.yml) · [CodeQL runs](https://github.com/brajesh31-dev/AirKey-Vision/actions/workflows/codeql.yml)
 
 <!-- live-status:start -->
 - Repository — 0 stars, 0 forks.
@@ -68,10 +96,16 @@ See [testing](TESTING.md), [security and privacy](SECURITY.md), and [accessibili
 - CDN verification — No tagged release reported.
 <!-- live-status:end -->
 
+## Project guides
+
+| I want to… | Start here |
+| --- | --- |
+| Install, grant permissions or fix input | [Installation](INSTALLATION.md) · [Troubleshooting](TROUBLESHOOTING.md) · [FAQ](FAQ.md) |
+| Trace detection and gesture behavior | [Computer vision](docs/computer-vision/README.md) · [Keyboard and gestures](docs/keyboard/README.md) · [Architecture](ARCHITECTURE.md) |
+| Run a focused change from start to finish | [Contributing](CONTRIBUTING.md) · [Testing](TESTING.md) · [Code of conduct](CODE_OF_CONDUCT.md) |
+| Report a usability or security issue | [Accessibility](ACCESSIBILITY.md) · [Support](SUPPORT.md) · [Security](SECURITY.md) |
+| Verify packaging and ownership constraints | [Deployment](DEPLOYMENT.md) · [Authors](AUTHORS.md) · [Maintainers](MAINTAINERS.md) |
+
 ## Attribution and distribution
 
-Brajesh Kumar states that he is the sole author and owner of AirKey Vision. The matching upstream snapshot contains a conflicting attribution. See [provenance and ownership](AUTHORS.md) and [deployment and release status](DEPLOYMENT.md).
-
-AirKey Vision is distributed under the [MIT License](LICENSE). The standalone website bundle includes a [copy of the license](site/LICENSE). See [support](SUPPORT.md), [troubleshooting](TROUBLESHOOTING.md), and the [project roadmap](ROADMAP.md).
-
-The project website is a separate static documentation site. Desktop operation requires the Python application and a graphical session.
+Maintained by [Brajesh Kumar](https://github.com/brajesh31-dev). See [Authors](AUTHORS.md) for the recorded attribution and unresolved ownership evidence, [MIT license](LICENSE) for the repository's current notice, and [deployment](DEPLOYMENT.md) for release prerequisites. The local Hand Landmarker model is obtained separately and is not covered by the repository's license. The static project site includes its own [license copy](site/LICENSE).
