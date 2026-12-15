@@ -42,11 +42,11 @@ flowchart LR
 
 ## Hand graph settings
 
-`core/hand_tracker.py` instantiates the legacy Solutions Hands class once per desktop session. `max_num_hands=1` caps the application at one gesture stream. `min_detection_confidence=0.7` controls whether the detector accepts a candidate hand. `min_tracking_confidence=0.7` controls acceptance of subsequent landmark tracking. Performance depends on the model, input dimensions and host hardware. These thresholds are graph settings and do not represent validated user-facing accuracy.
+`core/hand_tracker.py` opens one Tasks Hand Landmarker per desktop session in video mode. It keeps `num_hands=1` and both detection and tracking confidence settings at 0.7. Frames are converted BGR to RGB and receive strictly increasing millisecond timestamps. Performance depends on the model, input dimensions and host hardware. These thresholds are graph settings and do not represent validated user-facing accuracy.
 
 The graph is constructed once to avoid repeated initialization on every frame. `process(frame)` returns MediaPipe's result object. `draw(frame, hand_landmarks)` sends a detected hand and the built-in connection set to the drawing utility. `close()` closes the graph even when the frame loop exits early. A missing hand leaves the camera session active and skips the gesture branch.
 
-MediaPipe 0.10.21 preserves the expected Solutions API. Other versions can offer a different task model and invocation contract. A migration would require validation of model behavior, coordinate conventions, performance and packaging before changing this dependency.
+The supported Tasks SDK takes a separate local model. The two fingertip landmark indices, pixel mapping, keyboard layout and pinch thresholds remain unchanged. Synthetic tests check framing, timestamp ordering, resource cleanup and the keyboard interaction; do not interpret them as physical-camera validation. See the [official Tasks guide](https://developers.google.com/edge/mediapipe/solutions/vision/hand_landmarker?tab=Python).
 
 ## Coordinate mapping
 
