@@ -49,6 +49,7 @@ def test_tracker_uses_rgb_frames_and_strictly_increasing_video_time(tmp_path, mo
     provider.detect_for_video.return_value = SimpleNamespace(hand_landmarks=[])
     factory = Mock(return_value=provider)
     monkeypatch.setattr(mp.tasks.vision.HandLandmarker, "create_from_options", factory)
+    monkeypatch.setattr(mp, "Image", SimpleNamespace)
     monkeypatch.setattr(hand_tracker, "monotonic_ns", lambda: 10_000_000)
     tracker = HandTracker(model)
     try:
@@ -60,7 +61,8 @@ def test_tracker_uses_rgb_frames_and_strictly_increasing_video_time(tmp_path, mo
         assert options.running_mode == mp.tasks.vision.RunningMode.VIDEO
         assert options.num_hands == 1
         first, second = provider.detect_for_video.call_args_list
-        assert first.args[0].numpy_view()[0, 0].tolist() == [7, 5, 3]
+        assert first.args[0].image_format == mp.ImageFormat.SRGB
+        assert first.args[0].data[0, 0].tolist() == [7, 5, 3]
         assert (first.args[1], second.args[1]) == (10, 11)
         landmarks = [SimpleNamespace(x=0.5, y=0.5) for _ in range(21)]
         tracker.draw(frame, landmarks)
