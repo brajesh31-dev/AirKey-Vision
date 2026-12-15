@@ -1,6 +1,6 @@
-# MediaPipe Solutions Hands requires the legacy API and installs the contrib OpenCV wheel.
-# Install only one OpenCV wheel because all distributions share the cv2 namespace.
-mediapipe==0.10.21
+# Use MediaPipe Tasks rather than legacy Solutions and its protobuf 4 dependency.
+# Install only one OpenCV wheel because the distributions share cv2.
+mediapipe==1.3.0
 opencv-contrib-python==4.11.0.86
-pynput==1.8.1
+pynput==1.8.2
 numpy==1.26.4
