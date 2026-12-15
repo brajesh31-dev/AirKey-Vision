@@ -18,7 +18,7 @@ Use `py -3.11 -m venv .venv` and run `.venv\Scripts\python.exe -m pip install -r
 
 ### Linux
 
-Use `python3.11 -m venv .venv` and run `.venv/bin/python -m pip install -r requirements.txt` under a graphical X11 session. The `cv2` wheel may require system OpenGL or X11 runtime libraries. A Wayland session may restrict synthetic input or limit it to XWayland windows. Keep permissions scoped to the desktop user and camera device.
+Use `python3.11 -m venv .venv` and run `.venv/bin/python -m pip install -r requirements.txt` under a graphical X11 session. The native packages need graphical runtime libraries even when inference runs on CPU. On current Ubuntu, CI installs `libgl1`, `libegl1`, `libgles2` and `libglib2.0-0t64`. Other distributions may package these libraries under different names. A Wayland session may restrict synthetic input or limit it to XWayland windows. Keep permissions scoped to the desktop user and camera device.
 
 ### macOS
 
