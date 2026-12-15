@@ -87,13 +87,8 @@ The yellow highlight and visible gap between keys provide aiming feedback, but t
 [Testing commands](TESTING.md) · [CI runs](https://github.com/brajesh31-dev/AirKey-Vision/actions/workflows/ci.yml) · [CodeQL runs](https://github.com/brajesh31-dev/AirKey-Vision/actions/workflows/codeql.yml)
 
 <!-- live-status:start -->
-- Repository — 0 stars, 0 forks.
-- Documentation — 28 Markdown files. Local link and metadata checks run in CI.
-- Python tests and documentation validation — [success, success](https://github.com/brajesh31-dev/AirKey-Vision/actions/runs/47565876831) at `64e5d472d46b`.
-- Dependency audit — [failure](https://github.com/brajesh31-dev/AirKey-Vision/actions/runs/47565876831) at `64e5d472d46b`.
-- Latest published release — No release reported.
-- GitHub Pages — [Project site](https://brajesh31-dev.github.io/AirKey-Vision/) · [success](https://github.com/brajesh31-dev/AirKey-Vision/actions/runs/47565691896) at `e0fc6b7b084d`.
-- CDN verification — No tagged release reported.
+- Previous verified baseline: [CI](https://github.com/brajesh31-dev/AirKey-Vision/actions/runs/49467031596), [CodeQL](https://github.com/brajesh31-dev/AirKey-Vision/actions/runs/49467031652), and [Pages](https://github.com/brajesh31-dev/AirKey-Vision/actions/runs/49467031650) at `c2393fda0958`.
+- See the [Actions page](https://github.com/brajesh31-dev/AirKey-Vision/actions) for newer revisions. A Pages preview is not a packaged desktop release.
 <!-- live-status:end -->
 
 ## Project guides
