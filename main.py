@@ -10,7 +10,7 @@ from ui.keyboard_ui import draw_keyboard, get_hovered_key, keyboard_positions
 from utils.config import BG_COLOR
 
 
-def main(camera_index=0):
+def main(camera_index=0, model_path=None):
     """Run the desktop application and return a process exit status."""
     try:
         with ExitStack() as resources:
@@ -23,7 +23,7 @@ def main(camera_index=0):
             from pynput.keyboard import Controller
 
             keyboard = Controller()
-            hand_tracker = HandTracker()
+            hand_tracker = HandTracker(model_path)
             resources.callback(hand_tracker.close)
             resources.callback(cv2.destroyAllWindows)
             gesture = Gesture()
@@ -39,9 +39,9 @@ def main(camera_index=0):
                 results = hand_tracker.process(frame)
                 hovered = None
                 hand = None
-                if results.multi_hand_landmarks:
-                    hand = results.multi_hand_landmarks[0]
-                    thumb, index = hand.landmark[4], hand.landmark[8]
+                if results.hand_landmarks:
+                    hand = results.hand_landmarks[0]
+                    thumb, index = hand[4], hand[8]
                     thumb_xy = (int(thumb.x * width), int(thumb.y * height))
                     index_xy = (int(index.x * width), int(index.y * height))
                     hovered = get_hovered_key(*index_xy, keyboard_positions(frame.shape))
@@ -57,7 +57,7 @@ def main(camera_index=0):
                     return 0
     except KeyboardInterrupt:
         return 130
-    except (ImportError, OSError, cv2.error) as error:
+    except (ImportError, OSError, ValueError, cv2.error) as error:
         print(f"AirKey Vision could not continue: {error}", file=sys.stderr)
         return 1
 
@@ -65,7 +65,8 @@ def main(camera_index=0):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="AirKey Vision gesture-controlled virtual keyboard")
     parser.add_argument("--camera", type=int, default=0, help="OpenCV camera index (default: 0)")
+    parser.add_argument("--model", help="Path to a local Hand Landmarker .task file (default: models/hand_landmarker.task)")
     args = parser.parse_args()
     if args.camera < 0:
         parser.error("--camera must be nonnegative")
-    sys.exit(main(args.camera))
+    sys.exit(main(args.camera, args.model))
