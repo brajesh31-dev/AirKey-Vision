@@ -4,9 +4,9 @@ The source repository is public under the project’s [MIT License](LICENSE). Th
 
 ## Pages and search
 
-Use GitHub Actions as the Pages source. The deployment workflow validates the site directory, uploads it as an artifact, deploys to the Pages environment and validates the public homepage. Relative navigation allows checked-in assets to resolve under the project path. Canonical, Open Graph and structured-data URLs are absolute and use the intended Pages URL. The project-level robots file lists the sitemap for discovery. Host-root robots rules govern crawling on the shared GitHub Pages domain.
+Use GitHub Actions as the Pages source. The deployment workflow validates the site directory, stages the documentation with a generated source revision marker, deploys to Pages and validates the exact public commit. Setup of a local desktop model does not change the Pages artifact. Relative navigation allows checked-in assets to resolve under the project path. Canonical, Open Graph and structured-data URLs are absolute and use the intended Pages URL. The project-level robots file lists the sitemap for discovery. Host-root robots rules govern crawling on the shared GitHub Pages domain.
 
-Run `python scripts/validate_site.py` locally and `python scripts/validate_site.py --live` for final HTTP verification. During live verification, compare the exact deployed homepage plus its assets to the checked-in versions. Verify the final commit SHA against the Pages run before reporting deployment success.
+Run `python scripts/validate_site.py` locally and `python scripts/validate_site.py --live --expected-sha FULL_SHA` for exact online verification. During live verification, compare the exact deployed homepage plus its assets to the checked-in versions. Verify the final commit SHA against the Pages run before reporting deployment success.
 
 ## Source distribution
 
