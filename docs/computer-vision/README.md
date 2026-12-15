@@ -17,7 +17,7 @@ Camera initialization and frame acquisition are separate checks. An open device 
 | Device discovery and open | OpenCV and the OS | `cap.isOpened()` is false |
 | Frame acquisition | OpenCV camera backend | `ok` is false or the frame is empty |
 | Color conversion | OpenCV | Invalid input shape or conversion error |
-| Inference | MediaPipe Solutions Hands | Empty landmark result, or a graph error |
+| Inference | MediaPipe Tasks Hand Landmarker | Empty landmark result, or a model initialization or inference error |
 | Presentation | OpenCV HighGUI | A missing graphical session or GUI backend error |
 | Character dispatch | Pynput and the OS | A capable gesture responds in the overlay but the focused editor receives no key |
 
@@ -33,7 +33,7 @@ The backend supplies an H×W×3 BGR image. Horizontal flipping preserves width a
 flowchart LR
     C[Camera BGR frame] --> F[Horizontal mirror]
     F --> R[Convert BGR to RGB]
-    R --> H[MediaPipe Hands]
+    R --> H[Local Hand Landmarker]
     H --> P[Normalized tip coordinates]
     F --> B[Fill BGR canvas]
     P --> D[Draw keyboard and landmarks]
@@ -44,7 +44,7 @@ flowchart LR
 
 `core/hand_tracker.py` opens one Tasks Hand Landmarker per desktop session in video mode. It keeps `num_hands=1` and both detection and tracking confidence settings at 0.7. Frames are converted BGR to RGB and receive strictly increasing millisecond timestamps. Performance depends on the model, input dimensions and host hardware. These thresholds are graph settings and do not represent validated user-facing accuracy.
 
-The graph is constructed once to avoid repeated initialization on every frame. `process(frame)` returns MediaPipe's result object. `draw(frame, hand_landmarks)` sends a detected hand and the built-in connection set to the drawing utility. `close()` closes the graph even when the frame loop exits early. A missing hand leaves the camera session active and skips the gesture branch.
+The landmarker is constructed once to avoid repeated initialization on every frame. The model is never fetched by the application. If the selected file is missing or unreadable, see [model setup](../../INSTALLATION.md#obtain-the-local-model) rather than changing gesture thresholds. `process(frame)` returns MediaPipe's result object. `draw(frame, hand_landmarks)` sends a detected hand and the built-in connection set to the drawing utility. `close()` closes the graph even when the frame loop exits early. A missing hand leaves the camera session active and skips the gesture branch.
 
 The supported Tasks SDK takes a separate local model. The two fingertip landmark indices, pixel mapping, keyboard layout and pinch thresholds remain unchanged. Synthetic tests check framing, timestamp ordering, resource cleanup and the keyboard interaction; do not interpret them as physical-camera validation. See the [official Tasks guide](https://developers.google.com/edge/mediapipe/solutions/vision/hand_landmarker?tab=Python).
 
